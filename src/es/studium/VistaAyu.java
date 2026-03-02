@@ -15,6 +15,7 @@ public class VistaAyu {
 	
 	Button btnAyuCalc = new Button("Calculadora");
 	Button btnAyuConv = new Button("Convertidor");
+	Button btnAyuMas = new Button ("Más...");
 	
 	GridBagLayout gridbag = new GridBagLayout();
 	GridBagConstraints gbc = new GridBagConstraints();
@@ -35,9 +36,12 @@ public class VistaAyu {
 		gbc.gridx = 1;
 		ventana.add(btnAyuConv, gbc);
 		
+		gbc.gridx = 2;
+		ventana.add(btnAyuMas, gbc);
+		
 		gbc.gridx = 0;
 		gbc.gridy = 1;
-		gbc.gridwidth = 2;
+		gbc.gridwidth = 3;
 		txtInfo.setEditable(false);
 		txtInfo.setVisible(true);
 		ventana.add(txtInfo, gbc);

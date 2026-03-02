@@ -76,7 +76,9 @@ public class Controlador extends WindowAdapter implements ActionListener {
 		} else if (vcalc != null && e.getSource().equals(vcalc.btn9)) {
 			vcalc.txtReslt.setText(vcalc.txtReslt.getText() + "9");
 		} else if (vcalc != null && e.getSource().equals(vcalc.btnDec)) {
-			if (!vcalc.txtReslt.getText().contains(".")) {
+			if (vcalc.txtReslt.getText().isEmpty()) {
+				vcalc.txtReslt.setText("0.");
+			} else if (!vcalc.txtReslt.getText().contains(".")) {
 				vcalc.txtReslt.setText(vcalc.txtReslt.getText() + ".");
 			}
 		} else if (vcalc != null && e.getSource().equals(vcalc.btnSum)) {
@@ -118,13 +120,21 @@ public class Controlador extends WindowAdapter implements ActionListener {
 		} else if (vcalc != null && e.getSource().equals(vcalc.btnReslt)) {
 			if (!vcalc.txtReslt.getText().isEmpty()) {
 				double numero2 = Double.parseDouble(vcalc.txtReslt.getText());
-				double resultado = m.calcular(numero1, numero2, operacion);
-				String resultadoFormateado = String.format("%.2f", resultado);
-				resultadoFormateado = resultadoFormateado.replace(',', '.');
-				vcalc.txtReslt.setText(resultadoFormateado);
-				operacion = "";
+				if (operacion.equals("div") && numero2 == 0) {
+					vcalc.txtReslt.setText("Error, no se puede dividir por 0");
+				} else if (operacion.equals("raiz") && numero1 < 0) {
+					vcalc.txtReslt.setText("Error, no se puede realizar esta operación");
+				} else {
+					double resultado = m.calcular(numero1, numero2, operacion);
+					String resultadoFormateado = String.format("%.2f", resultado);
+					resultadoFormateado = resultadoFormateado.replace(',', '.');
+					vcalc.txtReslt.setText(resultadoFormateado);
+					operacion = "";
+				}
 			}
-		} else if (vcalc != null && e.getSource().equals(vcalc.btnReset)) {
+		} else if (vcalc != null && e.getSource().equals(vcalc.btnReset))
+
+		{
 			vcalc.txtReslt.setText("");
 			numero1 = 0;
 			operacion = "";
@@ -257,12 +267,17 @@ public class Controlador extends WindowAdapter implements ActionListener {
 			vayu.ventana.addWindowListener(this);
 			vayu.btnAyuCalc.addActionListener(this);
 			vayu.btnAyuConv.addActionListener(this);
+			vayu.btnAyuMas.addActionListener(this);
 		} else if (vayu != null && e.getSource().equals(vayu.btnAyuCalc)) {
 			vayu.txtInfo.setText(m.ayudaCalc());
 			vayu.txtInfo.setVisible(true);
 			vayu.ventana.pack();
 		} else if (vayu != null && e.getSource().equals(vayu.btnAyuConv)) {
 			vayu.txtInfo.setText(m.ayudaConv());
+			vayu.txtInfo.setVisible(true);
+			vayu.ventana.pack();
+		} else if (vayu != null && e.getSource().equals(vayu.btnAyuMas)) {
+			vayu.txtInfo.setText(m.ayudaMas());
 			vayu.txtInfo.setVisible(true);
 			vayu.ventana.pack();
 		}

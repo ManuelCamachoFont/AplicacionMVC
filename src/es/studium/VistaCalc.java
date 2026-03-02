@@ -48,6 +48,7 @@ public class VistaCalc {
 		ventana.setBackground(Color.PINK);
 		ventana.setSize(600, 400);
 		ventana.setFont(new Font("SansSerif", 1, 12));
+		txtReslt.setFont(new Font("Serif", 1, 42));
 		
 		gbc.insets = new Insets (2, 2, 2, 2);
 		
@@ -57,6 +58,7 @@ public class VistaCalc {
 		gbc.weightx = 1;
 		gbc.weighty = 1;
 		gbc.fill = GridBagConstraints.BOTH;
+		txtReslt.setEditable(false);
 		ventana.add(txtReslt, gbc);
 		gbc.gridwidth = 1;
 		

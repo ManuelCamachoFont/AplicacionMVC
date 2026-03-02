@@ -58,10 +58,60 @@ public class Modelo {
 	}
 	
 	public String ayudaCalc() {
-		return "";
+		return "----------------------------------------------------------------------------------------------------"
+				+ "\n \t \t Ayuda con el programa calculadora "
+				+ "\n----------------------------------------------------------------------------------------------------"
+				+ "\n El programa calculadora está diseñado para realizar distintos cálculos "
+				+ "\n aritméticos. A medida que salgan nuevas versiones se irán actualizando "
+				+ "\n con más funcionalidades. Por ahora consta de las cuatro operaciones "
+				+ "\n básicas (Suma, resta, multiplicación, división) y hemos incluído el "
+				+ "\n cálculo de raíces y potencias."
+				+ "\n"
+				+ "\n Para realizar cualquier operación primero escriba un número pulsando"
+				+ "\n los dígitos en pantalla, luego seleccione que operación desea realizar"
+				+ "\n y a continuación escriba el siguiente número con el que quiere llevar"
+				+ "\n a cabo dicha operación. Finalice la operación presionando el botón igual"
+				+ "\n que se encuentra en la esquina inferior derecha."
+				+ "\n"
+				+ "\n Esta calculadora sólo puede realizar las operaciones una a una. Si se"
+				+ "\n equivoca al escribir un número o desea comenzar los cálculos de nuevo"
+				+ "\n existe un botón llamado CE que sirve para reiniciar la calculadora."
+				+ "\n ";
+	
 	}
 	
 	public String ayudaConv() {
-		return "";
+		return "----------------------------------------------------------------------------------------------------"
+				+ "\n \t \t Ayuda con el programa convertidor "
+				+ "\n----------------------------------------------------------------------------------------------------"
+				+ "\n Este programa llamado convertidor sirve para llevar la conversión de "
+				+ "\n diversas unidades de medidas estándares globales. En el mundo se usan"
+				+ "\n diferentes tipos de medidas basados en la localización, cada país"
+				+ "\n se basa en unos estándares distintos aunque suele haber diferentes"
+				+ "\n agrupaciones establecidas."
+				+ "\n"
+				+ "\n Gracias a este programa podremos trabajar con cualquier medida, pero"
+				+ "\n hay que mantenerlo actualizado ya que las monetarias fluctúan con"
+				+ "\n el paso del tiempo."
+				+ "\n"
+				+ "\n Este programa es muy sencillo, simplemente escribimos el valor en el "
+				+ "\n campo de texto y al pulsar luego cualquiera de los botones pasamos de"
+				+ "\n una unidad a otra, leyendo de izquierdas a derecha, ejemplo: si pulsamos"
+				+ "\n un botón que pone '€<=>$' estaremos convirtiendo Euros en Dólares, y con"
+				+ "\n esto hay que destacar que existe un botón central llamado 'Intercambiar'"
+				+ "\n que sirve para cambiar el orden de la conversión, que sea reversa."
+				+ "\n ";
+	}
+	
+	public String ayudaMas() {
+		return "----------------------------------------------------------------------------------------------------"
+				+ "\n \t \t \t Más ayuda "
+				+ "\n----------------------------------------------------------------------------------------------------"
+				+ "\n Para más ayuda con el programa o cualquier sugerencia no dude contactar"
+				+ "\n con el desarrollador del programa. Envíe un email a la siguiente dirección."
+				+ "\n mcamacho25@grupostudium.com"
+				+ "\n"
+				+ "\n Gracias por usar nuestro programa y confiar en nosotros"
+				+ "\n Manuel";
 	}
 }
