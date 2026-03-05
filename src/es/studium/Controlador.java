@@ -122,8 +122,8 @@ public class Controlador extends WindowAdapter implements ActionListener {
 				double numero2 = Double.parseDouble(vcalc.txtReslt.getText());
 				if (operacion.equals("div") && numero2 == 0) {
 					vcalc.txtReslt.setText("Error, no se puede dividir por 0");
-				} else if (operacion.equals("raiz") && numero1 < 0) {
-					vcalc.txtReslt.setText("Error, no se puede realizar esta operación");
+				} else if (operacion.equals("raiz") && numero1 <= 0) {
+					vcalc.txtReslt.setText("Error, no se puede");
 				} else {
 					double resultado = m.calcular(numero1, numero2, operacion);
 					String resultadoFormateado = String.format("%.2f", resultado);
@@ -185,7 +185,6 @@ public class Controlador extends WindowAdapter implements ActionListener {
 				vconv.txtReslt.setText(resultadoFormateado);
 				vconv.lblConf
 						.setText(numero + " grados Fahrenheit equivalen a " + resultadoFormateado + " grados Celsius.");
-				vconv.ventana.pack();
 			} catch (NumberFormatException nfe) {
 				vconv.txtReslt.setText("Error, escriba un número válido");
 			}
@@ -197,7 +196,6 @@ public class Controlador extends WindowAdapter implements ActionListener {
 					String resultadoFormateado = String.format("%.2f", resultado);
 					resultadoFormateado = resultadoFormateado.replace(',', '.');
 					vconv.lblConf.setText(numero + " $ equivalen a " + resultadoFormateado + " €.");
-					vconv.ventana.pack();
 				} else {
 					vconv.lblConf.setText("La moneda no puede ser negativa");
 				}
@@ -212,7 +210,6 @@ public class Controlador extends WindowAdapter implements ActionListener {
 					String resultadoFormateado = String.format("%.2f", resultado);
 					resultadoFormateado = resultadoFormateado.replace(',', '.');
 					vconv.lblConf.setText(numero + " millas equivalen a " + resultadoFormateado + " kilómetros.");
-					vconv.ventana.pack();
 				} else {
 					vconv.lblConf.setText("La distancia no puede ser negativa");
 				}
@@ -227,7 +224,6 @@ public class Controlador extends WindowAdapter implements ActionListener {
 				resultadoFormateado = resultadoFormateado.replace(',', '.');
 				vconv.lblConf
 						.setText(numero + " grados Celsius equivalen a " + resultadoFormateado + " grados Fahrenheit.");
-				vconv.ventana.pack();
 			} catch (NumberFormatException nfe) {
 				vconv.txtReslt.setText("Error, escriba un número válido");
 			}
@@ -239,7 +235,6 @@ public class Controlador extends WindowAdapter implements ActionListener {
 					String resultadoFormateado = String.format("%.2f", resultado);
 					resultadoFormateado = resultadoFormateado.replace(',', '.');
 					vconv.lblConf.setText(numero + " € equivalen a " + resultadoFormateado + " $.");
-					vconv.ventana.pack();
 				} else {
 					vconv.lblConf.setText("El valor monetario no puede ser negativo");
 				}
@@ -254,7 +249,6 @@ public class Controlador extends WindowAdapter implements ActionListener {
 					String resultadoFormateado = String.format("%.2f", resultado);
 					resultadoFormateado = resultadoFormateado.replace(',', '.');
 					vconv.lblConf.setText(numero + " kilómetros equivalen a " + resultadoFormateado + " millas.");
-					vconv.ventana.pack();
 				} else {
 					vconv.lblConf.setText("La distancia no puede ser negativa");
 				}

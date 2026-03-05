@@ -27,7 +27,7 @@ public class Modelo {
 		case "pot":
 			return (Math.pow(a, b));
 		default:
-			return 0;
+			return a;
 		}
 	}
 
@@ -41,7 +41,7 @@ public class Modelo {
 			case "KMM":
 				return a * 0.621371;
 			default:
-				return 0;
+				return a;
 			}
 		} else {
 			switch (convertidor) {
@@ -52,7 +52,7 @@ public class Modelo {
 			case "MKM":
 				return a / 0.621371;
 			default:
-				return 0;
+				return a;
 			}
 		}
 	}
